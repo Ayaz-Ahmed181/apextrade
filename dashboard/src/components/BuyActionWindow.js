@@ -5,6 +5,10 @@ import GeneralContext from "./GeneralContext";
 
 import "./BuyActionWindow.css";
 
+/**
+ * Order entry modal shared by both BUY and SELL actions from the watchlist.
+ * Submits to POST /newOrder and dispatches "orderSaved" to refresh dashboard views.
+ */
 const BuyActionWindow = ({ uid, mode = "BUY", initialPrice = 0 }) => {
   const [stockQuantity, setStockQuantity] = useState(1);
   const [stockPrice, setStockPrice] = useState(initialPrice);

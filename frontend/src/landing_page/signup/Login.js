@@ -1,6 +1,7 @@
 import React from "react";
 import AuthForm from "./AuthForm";
 
+// Login page delegating form state and API submission to the shared AuthForm.
 function Login() {
   return (
     <AuthForm

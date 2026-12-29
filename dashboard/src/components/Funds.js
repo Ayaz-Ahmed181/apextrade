@@ -7,6 +7,10 @@ const formatINR = (val) =>
     maximumFractionDigits: 2,
   });
 
+/**
+ * Per-user funds view displaying available cash, margin used, opening balance,
+ * and working Add funds / Withdraw controls backed by /funds.
+ */
 const Funds = () => {
   const { data: funds, loading, error } = useResource("/funds");
   const [amount, setAmount] = useState("");

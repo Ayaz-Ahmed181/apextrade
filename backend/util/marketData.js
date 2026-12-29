@@ -2,9 +2,11 @@ const YahooFinance = require("yahoo-finance2").default;
 
 const yf = new YahooFinance({ suppressNotices: ["yahooSurvey"] });
 
+// Short-lived cache protects Yahoo Finance from excessive polling and provides fallback quotes.
 const CACHE_TTL_MS = 45 * 1000;
 const quoteCache = new Map();
 
+// Maps ApexTrade display/short symbols to Yahoo Finance ticker symbols.
 const SYMBOL_MAP = {
   "NIFTY 50": "^NSEI",
   SENSEX: "^BSESN",

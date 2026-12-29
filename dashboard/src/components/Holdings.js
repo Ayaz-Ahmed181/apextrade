@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { api, useResource } from "../api";
 import { VerticalGraph } from "./VerticalGraph";
 
+/**
+ * Displays per-user holdings with live LTP overlay, P&L totals, and price bar chart.
+ */
 const Holdings = () => {
   const { data: rawHoldings, loading, error } = useResource("/allHoldings");
   const [liveQuotes, setLiveQuotes] = useState({});
@@ -43,7 +46,6 @@ const Holdings = () => {
     };
   });
 
-  // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
   const labels = allHoldings.map((subArray) => subArray["name"]);
 
   const data = {

@@ -7,6 +7,9 @@ const FALLBACK_INDICES = [
   { symbol: "SENSEX", price: null, percent: "", isDown: false },
 ];
 
+/**
+ * Renders live NIFTY 50 & SENSEX index quotes (polled every 45s) and the top Menu.
+ */
 const TopBar = ({ user }) => {
   const [indices, setIndices] = useState(FALLBACK_INDICES);
 

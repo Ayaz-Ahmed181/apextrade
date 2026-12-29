@@ -2,6 +2,10 @@ require("dotenv").config();
 const jwt = require("jsonwebtoken");
 const User = require("../model/UserModel");
 
+/**
+ * Verifies the httpOnly JWT "token" cookie and attaches the authenticated user
+ * (excluding password) to req.user. Rejects unauthenticated requests with 401.
+ */
 module.exports.verifyUser = async (req, res, next) => {
   try {
     const token = req.cookies.token;
